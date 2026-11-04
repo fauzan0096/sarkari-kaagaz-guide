@@ -61,6 +61,35 @@
       catDocs: "{n} कागज़",
       foot1: "यह ऐप निःशुल्क है और कोई लॉगिन नहीं चाहिए। फीस और नियम सरकारें बदलती रहती हैं — काम शुरू करने से पहले हर सेवा में दिए आधिकारिक लिंक से एक बार जाँच लें।",
       foot2: "कोई ऐजेंट को पैसा देने की ज़रूरत नहीं — जो जानकारी यहाँ है, वही दफ़्तर/पोर्टल पर मुफ़्त मिलती है।",
+      navCheck: "कागज़ की जाँच",
+      toolsTitle: "काम के औज़ार",
+      toolCheckSub: "दस्तावेज़ अभी मान्य है या नहीं",
+      savedTitle: "मेरे कागज़",
+      savedEmpty: "अभी कोई कागज़ नहीं जोड़ा। किसी कागज़ के पेज पर ‘मेरे कागज़ में जोड़ें’ दबाएँ।",
+      saveBtn: "मेरे कागज़ में जोड़ें",
+      savedBtn: "मेरे कागज़ में जुड़ा है",
+      savedToast: "मेरे कागज़ में जोड़ दिया",
+      removedToast: "मेरे कागज़ से हटा दिया",
+      shareBtn: "शेयर करें",
+      copied: "लिंक कॉपी हो गया",
+      checkTitle: "कागज़ की जाँच",
+      checkLead: "दस्तावेज़ और उसकी तारीख डालें — पता चलेगा कि अभी मान्य है या नया बनवाना पड़ेगा।",
+      checkDoc: "कौन सा कागज़",
+      checkDate: "कब बना / कब जारी हुआ",
+      checkBtn: "जाँचें",
+      checkValid: "अभी मान्य है",
+      checkExpired: "मान्यता खत्म — नया बनवाना पड़ेगा",
+      checkLeft: "{d} दिन बाद मान्यता खत्म होगी",
+      checkRule: "नियम: {r}",
+      checkDisclaimer: "यह सामान्य नियमों पर आधारित अंदाज़ा है। अंतिम पुष्टि संबंधित दफ़्तर या आधिकारिक पोर्टल से करें।",
+      checkPick: "पहले कागज़ और तारीख चुनें।",
+      installTitle: "ऐप की तरह इंस्टॉल करें",
+      installBody: "होम स्क्रीन पर आइकन बन जाएगा — बिना इंटरनेट भी चलेगा।",
+      installIos: "iPhone/iPad: Share (□↑) → ‘Add to Home Screen’ → Add. Android/Chrome: ⋮ मेन्यू → ‘Install app’ या ‘Add to Home screen’।",
+      installBtn: "इंस्टॉल करें",
+      installLater: "अभी नहीं",
+      installCard: "फोन में ऐप की तरह इंस्टॉल करें",
+      installCardSub: "मुफ़्त, 1 सेकंड का काम — ऑफ़लाइन भी चलेगा।",
       tip: "सलाह",
       empty: "डेटा लोड नहीं हुआ।",
       status: "स्थिति"
@@ -118,6 +147,35 @@
       catDocs: "{n} kaagaz",
       foot1: "Yeh app muft hai aur koi login nahi chahiye. Fees aur niyam badalte rehte hain — kaam shuru karne se pehle har seva mein diya official link ek baar check karein.",
       foot2: "Kisi agent ko paisa dene ki zaroorat nahi — jo jaankari yahan hai, wahi daftar/portal par muft milti hai.",
+      navCheck: "Kaagaz ki jaanch",
+      toolsTitle: "Kaam ke auzar",
+      toolCheckSub: "Kaagaz abhi maanya hai ya nahi",
+      savedTitle: "Mere kaagaz",
+      savedEmpty: "Abhi koi kaagaz nahi juda. Kisi kaagaz ke page par ‘Mere kaagaz mein jodein’ dabayein.",
+      saveBtn: "Mere kaagaz mein jodein",
+      savedBtn: "Mere kaagaz mein juda hai",
+      savedToast: "Mere kaagaz mein jod diya",
+      removedToast: "Mere kaagaz se hata diya",
+      shareBtn: "Share karein",
+      copied: "Link copy ho gaya",
+      checkTitle: "Kaagaz ki jaanch",
+      checkLead: "Kaagaz aur uski tarikh daalein — pata chalega ki abhi maanya hai ya naya banwana padega.",
+      checkDoc: "Kaun sa kaagaz",
+      checkDate: "Kab bana / kab jaari hua",
+      checkBtn: "Jaanchein",
+      checkValid: "Abhi maanya hai",
+      checkExpired: "Maanyata khatam — naya banwana padega",
+      checkLeft: "{d} din baad maanyata khatam hogi",
+      checkRule: "Niyam: {r}",
+      checkDisclaimer: "Yeh aam niyamon par aadharit andaza hai. Antim pushti daftar ya official portal se karein.",
+      checkPick: "Pehle kaagaz aur tarikh chunein.",
+      installTitle: "App ki tarah install karein",
+      installBody: "Home screen par icon ban jayega — bina internet bhi chalega.",
+      installIos: "iPhone/iPad: Share (□↑) → ‘Add to Home Screen’ → Add. Android/Chrome: ⋮ menu → ‘Install app’ ya ‘Add to Home screen’.",
+      installBtn: "Install karein",
+      installLater: "Abhi nahi",
+      installCard: "Phone mein app ki tarah install karein",
+      installCardSub: "Muft, 1 second ka kaam — offline bhi chalega.",
       tip: "Salah",
       empty: "Data load nahi hua.",
       status: "Status"
@@ -175,6 +233,35 @@
       catDocs: "{n} कागद",
       foot1: "हे अ‍ॅप मोफत आहे आणि लॉगिन लागत नाही. फी आणि नियम बदलत असतात — काम सुरू करण्यापूर्वी प्रत्येक सेवेतील अधिकृत लिंक एकदा तपासा.",
       foot2: "एजंटला पैसे देण्याची गरज नाही — इथली माहिती तीच आहे जी कार्यालयात/पोर्टलवर मोफत मिळते.",
+      navCheck: "कागदाची तपासणी",
+      toolsTitle: "उपयुक्त साधने",
+      toolCheckSub: "कागद अजून वैध आहे की नाही",
+      savedTitle: "माझे कागद",
+      savedEmpty: "अजून कोणताही कागद जोडलेला नाही. कागदाच्या पानावर ‘माझ्या कागदांत जोडा’ दाबा.",
+      saveBtn: "माझ्या कागदांत जोडा",
+      savedBtn: "माझ्या कागदांत जोडलेला आहे",
+      savedToast: "माझ्या कागदांत जोडले",
+      removedToast: "माझ्या कागदांतून काढले",
+      shareBtn: "शेअर करा",
+      copied: "लिंक कॉपी झाली",
+      checkTitle: "कागदाची तपासणी",
+      checkLead: "कागद आणि त्याची तारीख टाका — आता वैध आहे की नवीन काढावा लागेल हे कळेल.",
+      checkDoc: "कोणता कागद",
+      checkDate: "कधी बनला / कधी दिला",
+      checkBtn: "तपासा",
+      checkValid: "आता वैध आहे",
+      checkExpired: "वैधता संपली — नवीन काढावा लागेल",
+      checkLeft: "{d} दिवसांनी वैधता संपेल",
+      checkRule: "नियम: {r}",
+      checkDisclaimer: "हे सामान्य नियमांवर आधारित अंदाज आहे. अंतिम खात्री संबंधित कार्यालय किंवा अधिकृत पोर्टलवर करा.",
+      checkPick: "आधी कागद आणि तारीख निवडा.",
+      installTitle: "अ‍ॅपसारखे इंस्टॉल करा",
+      installBody: "होम स्क्रीनवर आयकन तयार होईल — इंटरनेटशिवायही चालेल.",
+      installIos: "iPhone/iPad: Share (□↑) → ‘Add to Home Screen’ → Add. Android/Chrome: ⋮ मेनू → ‘Install app’ किंवा ‘Add to Home screen’.",
+      installBtn: "इंस्टॉल करा",
+      installLater: "आता नको",
+      installCard: "फोनमध्ये अ‍ॅपसारखे इंस्टॉल करा",
+      installCardSub: "मोफत, 1 सेकंदाचे काम — ऑफलाइनही चालेल.",
       tip: "सल्ला",
       empty: "डेटा लोड झाला नाही.",
       status: "स्थिती"
@@ -313,6 +400,39 @@
     }
   };
 
+  /* ---------- मेरे कागज़ (bookmarks) ---------- */
+
+  function savedList() {
+    return store.get("saved", "list").filter(function (v) { return typeof v === "string"; });
+  }
+  function isSaved(id) { return savedList().indexOf(id) !== -1; }
+  function toggleSaved(id) {
+    var list = savedList();
+    var i = list.indexOf(id);
+    if (i === -1) list.push(id); else list.splice(i, 1);
+    store.set("saved", "list", list);
+    return i === -1;
+  }
+
+  /* ---------- कागज़ की जाँच (सामान्य नियम) ---------- */
+
+  var CHECK_RULES = [
+    { id: "passport", months: 120, label: { hi: "पासपोर्ट", rn: "Passport", mr: "पासपोर्ट" }, rule: { hi: "10 साल", rn: "10 saal", mr: "10 वर्षे" } },
+    { id: "dl", months: 120, label: { hi: "ड्राइविंग लाइसेंस (DL)", rn: "Driving licence (DL)", mr: "वाहन परवाना (DL)" }, rule: { hi: "10 साल", rn: "10 saal", mr: "10 वर्षे" } },
+    { id: "ll", months: 6, label: { hi: "लर्निंग लाइसेंस (LL)", rn: "Learning licence (LL)", mr: "शिकाऊ परवाना (LL)" }, rule: { hi: "6 महीने", rn: "6 mahine", mr: "6 महिने" } },
+    { id: "puc", months: 6, label: { hi: "PUC (प्रदूषण सर्टिफिकेट)", rn: "PUC (pollution)", mr: "PUC (प्रदूषण प्रमाणपत्र)" }, rule: { hi: "6 महीने", rn: "6 mahine", mr: "6 महिने" } },
+    { id: "insurance", months: 12, label: { hi: "गाड़ी का बीमा", rn: "Gaadi ka bima", mr: "वाहन विमा" }, rule: { hi: "1 साल", rn: "1 saal", mr: "1 वर्ष" } },
+    { id: "income", months: 12, label: { hi: "आय प्रमाण पत्र", rn: "Aay praman patra", mr: "उत्पन्नाचा दाखला" }, rule: { hi: "1 साल", rn: "1 saal", mr: "1 वर्ष" } },
+    { id: "obc", months: 12, label: { hi: "OBC प्रमाण पत्र", rn: "OBC certificate", mr: "OBC दाखला" }, rule: { hi: "1 साल", rn: "1 saal", mr: "1 वर्ष" } },
+    { id: "ews", months: 12, label: { hi: "EWS प्रमाण पत्र", rn: "EWS certificate", mr: "EWS दाखला" }, rule: { hi: "1 साल", rn: "1 saal", mr: "1 वर्ष" } },
+    { id: "aadhaar", months: 0, label: { hi: "आधार कार्ड", rn: "Aadhaar card", mr: "आधार कार्ड" }, rule: { hi: "स्थायी (लाइफटाइम)", rn: "sthayi (lifetime)", mr: "कायम (लाइफटाइम)" } },
+    { id: "birth", months: 0, label: { hi: "जन्म प्रमाण पत्र", rn: "Janm praman patra", mr: "जन्म दाखला" }, rule: { hi: "स्थायी (लाइफटाइम)", rn: "sthayi (lifetime)", mr: "कायम (लाइफटाइम)" } },
+    { id: "caste", months: 0, label: { hi: "जाति प्रमाण पत्र (SC/ST)", rn: "Jaati praman patra (SC/ST)", mr: "जातीचा दाखला (SC/ST)" }, rule: { hi: "स्थायी (लाइफटाइम)", rn: "sthayi (lifetime)", mr: "कायम (लाइफटाइम)" } }
+  ];
+
+  function ruleText(r) { return r.rule[lang] || r.rule.hi; }
+  function ruleLabel(r) { return r.label[lang] || r.label.hi; }
+
   function catColor(id) {
     return (catById[id] && catById[id].color) || "#B4530A";
   }
@@ -380,6 +500,7 @@
   function homeView() {
     var quickIds = ["aadhaar-new", "pan-new", "passport-new", "voter-new", "ll", "ration-new", "birth-new", "income-cert"];
     var quick = quickIds.map(function (id) { return byId[id]; }).filter(Boolean);
+    var savedServices = savedList().map(function (id) { return byId[id]; }).filter(Boolean);
 
     var html = hero();
     html += '<div id="results" hidden></div>';
@@ -391,10 +512,33 @@
       quick.map(function (s) { return '<a class="chip" href="#/s/' + esc(s.id) + '">' + esc(s.title) + "</a>"; }).join("") +
       "</div></section>";
 
+    if (savedServices.length) {
+      html += '<section class="block">' +
+        '<div class="block-head"><h2 class="block-title">' + esc(t("savedTitle")) + "</h2>" +
+        '<a class="more" href="#/kagaz">' + esc(t("allTitle")) + "</a></div>" +
+        '<div class="list">' + savedServices.map(serviceCard).join("") + "</div>" +
+        "</section>";
+    }
+
     html += '<section class="block">' +
       '<h2 class="block-title">' + esc(t("catTitle")) + "</h2>" +
       '<div class="cat-grid">' + CATS.map(catCard).join("") + "</div>" +
       "</section>";
+
+    html += '<section class="block">' +
+      '<h2 class="block-title">' + esc(t("toolsTitle")) + "</h2>" +
+      '<div class="tools">' +
+      '<a class="tool" href="#/jaanch">' +
+      '<span class="tool-ic">' + icon("certificate") + "</span>" +
+      "<div><strong>" + esc(t("checkTitle")) + "</strong><small>" + esc(t("toolCheckSub")) + "</small></div>" +
+      '<span class="chev" aria-hidden="true">›</span>' +
+      "</a>" +
+      '<button class="tool" type="button" data-install-open>' +
+      '<span class="tool-ic">' + icon("identity") + "</span>" +
+      "<div><strong>" + esc(t("installCard")) + "</strong><small>" + esc(t("installCardSub")) + "</small></div>" +
+      '<span class="chev" aria-hidden="true">›</span>' +
+      "</button>" +
+      "</div></section>";
 
     html += '<section class="block">' +
       '<div class="block-head"><h2 class="block-title">' + esc(t("whatTitle")) + '</h2><a class="more" href="#/halat">' + esc(t("more")) + "</a></div>" +
@@ -509,6 +653,11 @@
 
       '<div class="actions no-print">' +
       '<button class="btn" type="button" data-print="1">' + esc(t("printBtn")) + "</button>" +
+      '<div class="action-row">' +
+      '<button class="btn ghost' + (isSaved(s.id) ? " is-saved" : "") + '" type="button" data-save="' + esc(s.id) + '">' +
+      esc(isSaved(s.id) ? t("savedBtn") : t("saveBtn")) + "</button>" +
+      '<button class="btn ghost" type="button" data-share="' + esc(s.id) + '">' + esc(t("shareBtn")) + "</button>" +
+      "</div>" +
       "</div>" +
 
       (rel.length ? '<section class="block"><h2 class="block-title">' + esc(t("relTitle")) + '</h2><div class="list">' + rel.map(serviceCard).join("") + "</div></section>" : "");
@@ -553,6 +702,117 @@
       "</section>" +
       (related.length ?
         '<section class="block"><h2 class="block-title">' + esc(t("relTitle")) + '</h2><div class="list">' + related.map(serviceCard).join("") + "</div></section>" : "");
+  }
+
+  function checkerView() {
+    var opts = CHECK_RULES.map(function (r) {
+      return '<option value="' + esc(r.id) + '">' + esc(ruleLabel(r)) + "</option>";
+    }).join("");
+
+    return '<a class="back" href="#/">' + esc(t("backHome")) + "</a>" +
+      '<section class="page-head">' +
+      '<span class="page-ic" style="--c:#0E7490">' + icon("certificate") + "</span>" +
+      "<h1>" + esc(t("checkTitle")) + "</h1>" +
+      '<p class="lead">' + esc(t("checkLead")) + "</p>" +
+      "</section>" +
+      '<form class="card checkform" id="chkForm">' +
+      '<label class="field"><span>' + esc(t("checkDoc")) + "</span>" +
+      '<select id="chkDoc" name="doc">' + opts + "</select></label>" +
+      '<label class="field"><span>' + esc(t("checkDate")) + "</span>" +
+      '<input id="chkDate" name="date" type="date" required></label>' +
+      '<button class="btn" type="submit">' + esc(t("checkBtn")) + "</button>" +
+      "</form>" +
+      '<div id="chkResult"></div>' +
+      '<p class="small muted check-note">' + esc(t("checkDisclaimer")) + "</p>";
+  }
+
+  function bindChecker() {
+    var form = document.getElementById("chkForm");
+    if (!form) return;
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var out = document.getElementById("chkResult");
+      var dateEl = document.getElementById("chkDate");
+      var docEl = document.getElementById("chkDoc");
+      if (!out || !dateEl || !docEl) return;
+
+      var val = dateEl.value;
+      if (!val) {
+        out.innerHTML = '<p class="empty">' + esc(t("checkPick")) + "</p>";
+        return;
+      }
+
+      var rule = null;
+      CHECK_RULES.forEach(function (r) { if (r.id === docEl.value) rule = r; });
+      if (!rule) return;
+
+      var res;
+      if (!rule.months) {
+        res = { ok: true, msg: t("checkValid") };
+      } else {
+        var made = new Date(val + "T00:00:00");
+        if (isNaN(made.getTime())) {
+          out.innerHTML = '<p class="empty">' + esc(t("checkPick")) + "</p>";
+          return;
+        }
+        var end = new Date(made.getTime());
+        end.setMonth(end.getMonth() + rule.months);
+        var days = Math.ceil((end.getTime() - new Date().getTime()) / 86400000);
+        res = days >= 0
+          ? { ok: true, msg: tf("checkLeft", { d: days }) }
+          : { ok: false, msg: t("checkExpired") };
+      }
+
+      out.innerHTML = '<div class="check-result ' + (res.ok ? "ok" : "bad") + '">' +
+        "<strong>" + esc(res.msg) + "</strong>" +
+        "<small>" + esc(tf("checkRule", { r: ruleText(rule) })) + "</small></div>";
+    });
+  }
+
+  function bindActions(s) {
+    if (!s) return;
+
+    var saveEl = app.querySelector("[data-save]");
+    if (saveEl) {
+      saveEl.addEventListener("click", function () {
+        var added = toggleSaved(s.id);
+        saveEl.textContent = added ? t("savedBtn") : t("saveBtn");
+        saveEl.classList.toggle("is-saved", added);
+        toast(added ? t("savedToast") : t("removedToast"));
+      });
+    }
+
+    var shareEl = app.querySelector("[data-share]");
+    if (shareEl) {
+      shareEl.addEventListener("click", function () {
+        var url = location.href.split("#")[0] + "#/s/" + s.id;
+        var data = { title: s.title, text: s.sub, url: url };
+        if (navigator.share) {
+          navigator.share(data).catch(function () {});
+        } else if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url).then(function () {
+            toast(t("copied"));
+          }).catch(function () {});
+        } else {
+          toast(t("copied"));
+        }
+      });
+    }
+  }
+
+  function toast(msg) {
+    var el = document.getElementById("toast");
+    if (!el) {
+      el = document.createElement("div");
+      el.id = "toast";
+      el.setAttribute("role", "status");
+      document.body.appendChild(el);
+    }
+    el.textContent = msg;
+    el.classList.add("show");
+    if (toast.timer) clearTimeout(toast.timer);
+    toast.timer = setTimeout(function () { el.classList.remove("show"); }, 2200);
   }
 
   function allView() {
@@ -694,6 +954,8 @@
       html = situationView(parts[1]);
     } else if (parts[0] === "halat") {
       html = situationsView();
+    } else if (parts[0] === "jaanch") {
+      html = checkerView();
     } else if (parts[0] === "kagaz") {
       html = allView();
     } else {
@@ -703,7 +965,11 @@
     app.innerHTML = html;
 
     if (!parts.length) bindSearch();
-    if (parts[0] === "s" && parts[1]) bindService(parts[1]);
+    if (parts[0] === "s" && parts[1]) {
+      bindService(parts[1]);
+      bindActions(byId[parts[1]]);
+    }
+    if (parts[0] === "jaanch") bindChecker();
     bindPrint();
     window.scrollTo(0, 0);
   }
@@ -755,9 +1021,98 @@
         setLang(el.getAttribute("data-lang"), true);
         return;
       }
+      if (el.hasAttribute && el.hasAttribute("data-install-open")) {
+        openInstall();
+        return;
+      }
       el = el.parentNode;
     }
   });
+
+  /* ---------- इंस्टॉल (PWA) ---------- */
+
+  var installPrompt = null;
+  var installTimer = null;
+
+  function isStandalone() {
+    return (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) ||
+      window.navigator.standalone === true;
+  }
+
+  function openInstall() {
+    var sheet = document.getElementById("installSheet");
+    if (!sheet || isStandalone()) return;
+    var btn = document.getElementById("installBtn");
+    if (btn) btn.hidden = !installPrompt;
+    sheet.hidden = false;
+    document.body.classList.add("sheet-open");
+  }
+
+  function closeInstall(remember) {
+    var sheet = document.getElementById("installSheet");
+    if (sheet) sheet.hidden = true;
+    document.body.classList.remove("sheet-open");
+    if (remember) {
+      try { localStorage.setItem("skg.installDismissed", "1"); } catch (e) {}
+    }
+  }
+
+  function isMobile() {
+    return /iPhone|iPad|iPod|Android/i.test(navigator.userAgent || "");
+  }
+
+  function scheduleInstall() {
+    if (isStandalone()) return;
+    if (!installPrompt && !isMobile()) return;
+    try {
+      if (localStorage.getItem("skg.installDismissed")) return;
+    } catch (e) {}
+    if (installTimer) clearTimeout(installTimer);
+    installTimer = setTimeout(openInstall, 3200);
+  }
+
+  window.addEventListener("beforeinstallprompt", function (e) {
+    e.preventDefault();
+    installPrompt = e;
+    scheduleInstall();
+  });
+
+  window.addEventListener("appinstalled", function () {
+    installPrompt = null;
+    closeInstall(false);
+    try { localStorage.setItem("skg.installDismissed", "1"); } catch (e) {}
+  });
+
+  (function setupInstall() {
+    var sheet = document.getElementById("installSheet");
+    if (!sheet) return;
+
+    sheet.addEventListener("click", function (e) {
+      if (e.target === sheet) closeInstall(false);
+    });
+
+    var later = document.getElementById("installLater");
+    if (later) {
+      later.addEventListener("click", function () { closeInstall(true); });
+    }
+
+    var btn = document.getElementById("installBtn");
+    if (btn) {
+      btn.addEventListener("click", function () {
+        if (installPrompt) {
+          installPrompt.prompt();
+          installPrompt.userChoice.then(function () {
+            installPrompt = null;
+            closeInstall(false);
+          });
+        } else {
+          closeInstall(true);
+        }
+      });
+    }
+
+    scheduleInstall();
+  })();
 
   window.addEventListener("hashchange", render);
 

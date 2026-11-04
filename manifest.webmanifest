@@ -1,4 +1,5 @@
 {
+  "id": "/",
   "name": "सरकारी कागज़ गाइड",
   "short_name": "कागज़ गाइड",
   "description": "कौन सा सरकारी कागज़ बनवाना है, कहाँ जाना है, कौन से कागज़ लगेंगे, कितनी फीस है और स्टेप बाय स्टेप क्या करना है — हिंदी, Roman Hinglish और मराठी में।",
@@ -7,10 +8,25 @@
   "start_url": ".",
   "scope": ".",
   "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
   "orientation": "portrait",
   "background_color": "#FBF7F0",
   "theme_color": "#B4530A",
+  "categories": ["productivity", "education", "government"],
+  "prefer_related_applications": false,
   "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
     {
       "src": "icon.svg",
       "sizes": "any",

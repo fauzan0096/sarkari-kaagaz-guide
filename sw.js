@@ -1,7 +1,7 @@
 /* सरकारी कागज़ गाइड — सर्विस वर्कर
    नेटवर्क पहले, फिर कैश — ऑफ़लाइन में भी पुरानी कॉपी चलेगी, पर अपडेट हमेशा मिलेगा। */
 
-var CACHE = "skg-v3";
+var CACHE = "skg-v4";
 var ASSETS = [
   "./",
   "index.html",
@@ -18,6 +18,9 @@ var ASSETS = [
   "data-mr-3.js",
   "data-mr-sits.js",
   "icon.svg",
+  "icon-180.png",
+  "icon-192.png",
+  "icon-512.png",
   "manifest.webmanifest"
 ];
 

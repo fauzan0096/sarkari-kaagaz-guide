@@ -6,9 +6,12 @@
   <title>सरकारी कागज़ गाइड — कौन सा कागज़, कहाँ जाना है, कितनी फीस</title>
   <meta name="description" content="भारत में किसी भी सरकारी कागज़ के लिए कहाँ जाना है, कौन से कागज़ लगेंगे, कितनी फीस लगेगी और स्टेप बाय स्टेप क्या करना है — हिंदी, Roman Hinglish और मराठी में, बिना लॉगिन, मुफ़्त।">
   <meta name="theme-color" content="#B4530A">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="कागज़ गाइड">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="apple-touch-icon" href="icon-180.png">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -39,6 +42,7 @@
     <nav class="head-nav" aria-label="मुख्य मेन्यू">
       <a href="#/kagaz" data-t="navAll">सभी कागज़</a>
       <a href="#/halat" data-t="navWhat">क्या हुआ?</a>
+      <a href="#/jaanch" data-t="navCheck">कागज़ की जाँच</a>
     </nav>
   </header>
 
@@ -52,6 +56,29 @@
   <noscript>
     <p style="padding:16px">इस ऐप को चलाने के लिए ब्राउज़र में JavaScript चालू करें।</p>
   </noscript>
+
+  <div class="sheet" id="installSheet" hidden>
+    <div class="sheet-card" role="dialog" aria-modal="true" aria-labelledby="installTitle">
+      <span class="sheet-grip" aria-hidden="true"></span>
+      <div class="sheet-head">
+        <span class="mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="5" y="3" width="14" height="18" rx="2.5"></rect>
+            <path d="M9 8h6M9 12h6M9 16h3"></path>
+          </svg>
+        </span>
+        <div>
+          <strong id="installTitle" data-t="installTitle">ऐप की तरह इंस्टॉल करें</strong>
+          <small data-t="installBody">होम स्क्रीन पर आइकन बन जाएगा — बिना इंटरनेट भी चलेगा।</small>
+        </div>
+      </div>
+      <p class="sheet-note" data-t="installIos">iPhone/iPad पर: नीचे Share (□↑) दबाएँ → ‘Add to Home Screen’ चुनें → Add।</p>
+      <div class="sheet-actions">
+        <button class="btn" type="button" id="installBtn" data-t="installBtn" hidden>इंस्टॉल करें</button>
+        <button class="btn ghost" type="button" id="installLater" data-t="installLater">अभी नहीं</button>
+      </div>
+    </div>
+  </div>
 
   <script src="data-hi-services.js"></script>
   <script src="data-situations.js"></script>
