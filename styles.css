@@ -1493,3 +1493,28 @@ body.sheet-open { overflow: hidden; }
     display: none !important;
   }
 }
+
+
+/* ---------- मेरी तैयारी ---------- */
+.have-list { margin-top: 4px; }
+
+.have-list .check { padding: 10px 0; }
+
+@media (min-width: 560px) {
+  .have-list { columns: 2; column-gap: 20px; }
+  .have-list li { break-inside: avoid; }
+}
+
+.clear-btn {
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--muted);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.clear-btn:hover { color: var(--red); border-color: var(--red); }

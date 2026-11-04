@@ -91,6 +91,17 @@
       installCard: "फोन में ऐप की तरह इंस्टॉल करें",
       installCardSub: "मुफ़्त, 1 सेकंड का काम — ऑफ़लाइन भी चलेगा।",
       navHelp: "मदद",
+      taiyariTitle: "मेरी तैयारी",
+      taiyariSub: "जो कागज़ आपके पास हैं उन्हें चुनें",
+      taiyariLead: "जो कागज़ आपके पास पहले से हैं उन पर टिक करें — ऐप बताएगा कि कौन से कागज़ आप अभी बनवा सकते हैं और किसमें कितने कागज़ तैयार हैं।",
+      haveTitle: "आपके पास कौन से कागज़ हैं?",
+      haveHint: "जो कागज़ घर पर हैं उन पर टिक करें — इस फोन में याद रहेगा।",
+      eligibleTitle: "इनके लिए आप तैयार हैं",
+      eligibleCount: "{ok} / {total} कागज़ आपके पास",
+      eligibleEmpty: "कुछ कागज़ चुनें, फिर देखें कौन सा कागज़ बन सकता है।",
+      eligibleNone: "इन कागज़ों से कोई सेवा नहीं मिली — और कागज़ चुनें।",
+      eligibleNote: "यह सिर्फ़ अंदाज़ा है, चेकलिस्ट के आधार पर। पूरी जानकारी के लिए कागज़ का पेज खोलें।",
+      clearBtn: "सब हटाएँ",
       helpTitle: "मदद और संपर्क",
       helpLead: "सरकारी हेल्पलाइन नंबर और हर राज्य के अधिकारिक पोर्टल — सीधे इन्हीं पर जाएँ, बीच वाले की जरूरत नहीं।",
       helplineTitle: "सरकारी हेल्पलाइन",
@@ -195,6 +206,17 @@
       installCard: "Phone mein app ki tarah install karein",
       installCardSub: "Muft, 1 second ka kaam — offline bhi chalega.",
       navHelp: "Madad",
+      taiyariTitle: "Meri taiyari",
+      taiyariSub: "Jo kaagaz aapke paas hain unhe chunein",
+      taiyariLead: "Jo kaagaz pehle se hain un par tick karein — app batayega ki kaun se kaagaz abhi ban sakte hain aur kisme kitne kaagaz taiyar hain.",
+      haveTitle: "Aapke paas kaun se kaagaz hain?",
+      haveHint: "Jo kaagaz ghar par hain un par tick karein — is phone mein yaad rahega.",
+      eligibleTitle: "Inke liye aap taiyar hain",
+      eligibleCount: "{ok} / {total} kaagaz aapke paas",
+      eligibleEmpty: "Kuch kaagaz chunein, phir dekhein kaun sa kaagaz ban sakta hai.",
+      eligibleNone: "In kaagazon se koi seva nahi mili — aur kaagaz chunein.",
+      eligibleNote: "Yeh sirf andaza hai, checklist ke aadhar par. Poori jaankari ke liye kaagaz ka page kholein.",
+      clearBtn: "Sab hatayein",
       helpTitle: "Madad aur sampark",
       helpLead: "Sarkari helpline number aur har rajya ke official portal — seedhe inhi par jaayein, beech wale ki zaroorat nahi.",
       helplineTitle: "Sarkari helpline",
@@ -299,6 +321,17 @@
       installCard: "फोनमध्ये अ‍ॅपसारखे इंस्टॉल करा",
       installCardSub: "मोफत, 1 सेकंदाचे काम — ऑफलाइनही चालेल.",
       navHelp: "मदत",
+      taiyariTitle: "माझी तयारी",
+      taiyariSub: "जे कागद तुमच्याकडे आहेत ते निवडा",
+      taiyariLead: "जे कागद आधीच आहेत त्यावर टिक करा — अ‍ॅप सांगेल कोणते कागद आता काढता येतील आणि त्यात किती कागद तयार आहेत.",
+      haveTitle: "तुमच्याकडे कोणते कागद आहेत?",
+      haveHint: "जे कागद घरी आहेत त्यावर टिक करा — या फोनमध्ये लक्षात राहील.",
+      eligibleTitle: "यांच्यासाठी तुम्ही तयार आहात",
+      eligibleCount: "{ok} / {total} कागद तुमच्याकडे",
+      eligibleEmpty: "काही कागद निवडा, मग कोणता कागद काढता येईल ते पहा.",
+      eligibleNone: "या कागदांशी कोणतीही सेवा जुळली नाही — अजून कागद निवडा.",
+      eligibleNote: "हे फक्त अंदाज आहे, यादीवर आधारित. पूर्ण माहितीसाठी कागदाचे पान उघडा.",
+      clearBtn: "सर्व काढा",
       helpTitle: "मदत आणि संपर्क",
       helpLead: "सरकारी हेल्पलाइन क्रमांक आणि प्रत्येक राज्याचे अधिकृत पोर्टल — थेट यांच्याकडेच जा, मधल्या माणसाची गरज नाही.",
       helplineTitle: "सरकारी हेल्पलाइन",
@@ -550,6 +583,140 @@
     return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q + " near me");
   }
 
+  /**
+   * "मेरी तैयारी" — आम लोगों के पास जो कागज़ रहते हैं (सामान्य नाम) और
+   * हिंदी डेटा के checklist में उन्हें पहचानने वाले शब्द।
+   */
+  var HAVE_DOCS = [
+    { id: "aadhaar", label: { hi: "आधार कार्ड", rn: "Aadhaar card", mr: "आधार कार्ड" }, tests: ["आधार"] },
+    { id: "pan", label: { hi: "पैन कार्ड", rn: "PAN card", mr: "पॅन कार्ड" }, tests: ["पैन"] },
+    { id: "voter", label: { hi: "वोटर आईडी", rn: "Voter ID", mr: "मतदार ओळखपत्र" }, tests: ["वोटर"] },
+    { id: "passport", label: { hi: "पासपोर्ट", rn: "Passport", mr: "पासपोर्ट" }, tests: ["पासपोर्ट"] },
+    { id: "dl", label: { hi: "ड्राइविंग लाइसेंस", rn: "Driving licence", mr: "वाहन परवाना" }, tests: ["ड्राइविंग लाइसेंस"] },
+    { id: "photo", label: { hi: "पासपोर्ट साइज़ फोटो", rn: "Passport photo", mr: "पासपोर्ट फोटो" }, tests: ["फोटो"] },
+    { id: "address", label: { hi: "पते का सबूत (बिल/किराएनामा)", rn: "Address proof (bill/rent)", mr: "पत्त्याचा पुरावा (बिल/भाडेकरार)" }, tests: ["पते का सबूत", "बिजली बिल", "किराएनामा", "निवास प्रमाण"] },
+    { id: "bank", label: { hi: "बैंक पासबुक", rn: "Bank passbook", mr: "बँक पासबुक" }, tests: ["पासबुक", "बैंक स्टेटमेंट", "बैंक खाता"] },
+    { id: "ration", label: { hi: "राशन कार्ड", rn: "Ration card", mr: "शिधापत्रिका" }, tests: ["राशन कार्ड"] },
+    { id: "income", label: { hi: "आय प्रमाण पत्र", rn: "Income certificate", mr: "उत्पन्नाचा दाखला" }, tests: ["आय प्रमाण पत्र", "आय का सबूत"] },
+    { id: "caste", label: { hi: "जाति प्रमाण पत्र", rn: "Caste certificate", mr: "जातीचा दाखला" }, tests: ["जाति प्रमाण पत्र", "जाति प्रमाण"] },
+    { id: "domicile", label: { hi: "निवास प्रमाण पत्र", rn: "Domicile certificate", mr: "रहिवासी दाखला" }, tests: ["निवास प्रमाण", "मूल निवास"] },
+    { id: "birth", label: { hi: "जन्म प्रमाण पत्र", rn: "Birth certificate", mr: "जन्म दाखला" }, tests: ["जन्म प्रमाण पत्र"] },
+    { id: "marriage", label: { hi: "विवाह प्रमाण पत्र", rn: "Marriage certificate", mr: "विवाह दाखला" }, tests: ["विवाह प्रमाण पत्र", "शादी का सर्टिफिकेट"] },
+    { id: "marksheet", label: { hi: "10वीं की मार्कशीट", rn: "10th marksheet", mr: "10वीची गुणपत्रिका" }, tests: ["मार्कशीट"] }
+  ];
+
+  var baseById = {};
+  BASE_SERVICES.forEach(function (s) { baseById[s.id] = s; });
+
+  function haveIds() {
+    return store.get("have", "list").filter(function (v) { return typeof v === "string"; });
+  }
+
+  function toggleHave(id, on) {
+    var list = haveIds();
+    var i = list.indexOf(id);
+    if (on && i === -1) list.push(id);
+    if (!on && i !== -1) list.splice(i, 1);
+    store.set("have", "list", list);
+  }
+
+  function coveredCount(s) {
+    var have = haveIds();
+    var base = baseById[s.id] || s;
+    var docs = base.docs || [];
+    var on = 0;
+    if (have.length) {
+      docs.forEach(function (d) {
+        var hit = HAVE_DOCS.some(function (h) {
+          return have.indexOf(h.id) !== -1 &&
+            h.tests.some(function (test) { return d.indexOf(test) !== -1; });
+        });
+        if (hit) on++;
+      });
+    }
+    return { on: on, total: docs.length };
+  }
+
+  function eligibleCard(s, cov) {
+    return '<a class="svc" href="#/s/' + esc(s.id) + '">' +
+      '<span class="svc-ic" style="--c:' + catColor(s.cat) + '">' + icon(s.cat) + "</span>" +
+      '<span class="svc-body"><strong>' + esc(s.title) + "</strong><small>" + esc(s.sub) + "</small></span>" +
+      '<span class="mini-badge">' + cov.on + "/" + cov.total + "</span>" +
+      '<span class="chev" aria-hidden="true">›</span>' +
+      "</a>";
+  }
+
+  function haveResultsHtml() {
+    var have = haveIds();
+    if (!have.length) {
+      return '<p class="empty">' + esc(t("eligibleEmpty")) + "</p>";
+    }
+    var list = SERVICES.map(function (s) {
+      return { s: s, cov: coveredCount(s) };
+    }).filter(function (x) { return x.cov.on > 0; });
+
+    if (!list.length) {
+      return '<p class="empty">' + esc(t("eligibleNone")) + "</p>";
+    }
+
+    list.sort(function (a, b) {
+      var ra = a.cov.on / (a.cov.total || 1);
+      var rb = b.cov.on / (b.cov.total || 1);
+      if (rb !== ra) return rb - ra;
+      return b.cov.on - a.cov.on;
+    });
+
+    var shown = list.slice(0, 12);
+    return '<div class="list">' + shown.map(function (x) { return eligibleCard(x.s, x.cov); }).join("") + "</div>" +
+      '<p class="small muted check-note">' + esc(t("eligibleNote")) + "</p>";
+  }
+
+  function taiyariView() {
+    var have = haveIds();
+    var boxes = HAVE_DOCS.map(function (h) {
+      var checked = have.indexOf(h.id) !== -1;
+      return '<li><label class="check"><input type="checkbox" data-have="' + esc(h.id) + '"' + (checked ? " checked" : "") + ">" +
+        "<span>" + esc(h.label[lang] || h.label.hi) + "</span></label></li>";
+    }).join("");
+
+    return '<a class="back" href="#/">' + esc(t("backHome")) + "</a>" +
+      '<section class="page-head">' +
+      '<span class="page-ic" style="--c:#7C3AED">' + icon("welfare") + "</span>" +
+      "<h1>" + esc(t("taiyariTitle")) + "</h1>" +
+      '<p class="lead">' + esc(t("taiyariLead")) + "</p>" +
+      "</section>" +
+      '<section class="block card">' +
+      '<div class="block-head"><h2 class="block-title">' + esc(t("haveTitle")) + "</h2>" +
+      '<button class="clear-btn" type="button" data-have-clear>' + esc(t("clearBtn")) + "</button></div>" +
+      '<ul class="checks have-list">' + boxes + "</ul>" +
+      '<p class="small muted">' + esc(t("haveHint")) + "</p>" +
+      "</section>" +
+      '<section class="block">' +
+      '<h2 class="block-title">' + esc(t("eligibleTitle")) + "</h2>" +
+      '<div id="haveResults">' + haveResultsHtml() + "</div>" +
+      "</section>";
+  }
+
+  function bindTaiyari() {
+    app.querySelectorAll("[data-have]").forEach(function (b) {
+      b.addEventListener("change", function () {
+        toggleHave(b.getAttribute("data-have"), b.checked);
+        var out = document.getElementById("haveResults");
+        if (out) out.innerHTML = haveResultsHtml();
+      });
+    });
+
+    var clear = app.querySelector("[data-have-clear]");
+    if (clear) {
+      clear.addEventListener("click", function () {
+        store.set("have", "list", []);
+        app.querySelectorAll("[data-have]").forEach(function (b) { b.checked = false; });
+        var out = document.getElementById("haveResults");
+        if (out) out.innerHTML = haveResultsHtml();
+      });
+    }
+  }
+
   function catColor(id) {
     return (catById[id] && catById[id].color) || "#B4530A";
   }
@@ -653,6 +820,11 @@
     html += '<section class="block">' +
       '<h2 class="block-title">' + esc(t("toolsTitle")) + "</h2>" +
       '<div class="tools">' +
+      '<a class="tool" href="#/taiyari">' +
+      '<span class="tool-ic">' + icon("welfare") + "</span>" +
+      "<div><strong>" + esc(t("taiyariTitle")) + "</strong><small>" + esc(t("taiyariSub")) + "</small></div>" +
+      '<span class="chev" aria-hidden="true">›</span>' +
+      "</a>" +
       '<a class="tool" href="#/jaanch">' +
       '<span class="tool-ic">' + icon("certificate") + "</span>" +
       "<div><strong>" + esc(t("checkTitle")) + "</strong><small>" + esc(t("toolCheckSub")) + "</small></div>" +
@@ -1115,6 +1287,8 @@
       html = situationsView();
     } else if (parts[0] === "jaanch") {
       html = checkerView();
+    } else if (parts[0] === "taiyari") {
+      html = taiyariView();
     } else if (parts[0] === "madad") {
       html = helpView();
     } else if (parts[0] === "kagaz") {
@@ -1131,6 +1305,7 @@
       bindActions(byId[parts[1]]);
     }
     if (parts[0] === "jaanch") bindChecker();
+    if (parts[0] === "taiyari") bindTaiyari();
     bindPrint();
     window.scrollTo(0, 0);
   }
