@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>सरकारी कागज़ गाइड — कौन सा कागज़, कहाँ जाना है, कितनी फीस</title>
+  <meta name="description" content="भारत में किसी भी सरकारी कागज़ के लिए कहाँ जाना है, कौन से कागज़ लगेंगे, कितनी फीस लगेगी और स्टेप बाय स्टेप क्या करना है — आसान हिंदी में, बिना लॉगिन, मुफ़्त।">
+  <meta name="theme-color" content="#B4530A">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#app">सीधे जानकारी पर जाएँ</a>
+
+  <header class="site-head">
+    <div class="head-inner">
+      <a class="brand" href="#/">
+        <span class="mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="5" y="3" width="14" height="18" rx="2.5"></rect>
+            <path d="M9 8h6M9 12h6M9 16h3"></path>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>सरकारी कागज़ गाइड</strong>
+          <small>कहाँ जाना • क्या लगेगा • कितनी फीस</small>
+        </span>
+      </a>
+      <nav class="head-nav" aria-label="मुख्य मेन्यू">
+        <a href="#/kagaz">सभी कागज़</a>
+        <a href="#/halat">क्या हुआ?</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="app" tabindex="-1"></main>
+
+  <footer class="site-foot">
+    <p><strong>यह ऐप निःशुल्क है और कोई लॉगिन नहीं चाहिए।</strong> फीस और नियम सरकारें बदलती रहती हैं — काम शुरू करने से पहले हर सेवा में दिए आधिकारिक लिंक से एक बार जाँच लें।</p>
+    <p class="small">कोई ऐजेंट को पैसा देने की ज़रूरत नहीं — जो जानकारी यहाँ है, वही दफ़्तर/पोर्टल पर मुफ़्त मिलती है।</p>
+  </footer>
+
+  <noscript>
+    <p style="padding:16px">इस ऐप को चलाने के लिए ब्राउज़र में JavaScript चालू करें।</p>
+  </noscript>
+
+  <script src="data-services.js"></script>
+  <script src="data-situations.js"></script>
+  <script src="app.js"></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", function () {
+        navigator.serviceWorker.register("sw.js").catch(function () {});
+      });
+    }
+  </script>
+</body>
+</html>

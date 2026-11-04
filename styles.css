@@ -1,0 +1,925 @@
+/* सरकारी कागज़ गाइड — स्टाइल */
+
+:root {
+  --bg: #FBF7F0;
+  --card: #FFFFFF;
+  --ink: #1D1A16;
+  --muted: #6F655B;
+  --line: #EAE1D6;
+  --accent: #B4530A;
+  --accent-ink: #FFF7EF;
+  --accent-soft: #FBEEE2;
+  --green: #15803D;
+  --green-soft: #EDF7F0;
+  --red: #B42318;
+  --red-soft: #FDF1EF;
+  --radius: 16px;
+  --shadow: 0 1px 2px rgba(29, 26, 22, .05), 0 10px 26px -18px rgba(29, 26, 22, .35);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #14110E;
+    --card: #1E1A16;
+    --ink: #F4EEE5;
+    --muted: #A69B8E;
+    --line: #332C25;
+    --accent: #EE9F5F;
+    --accent-ink: #1B1207;
+    --accent-soft: #2B2118;
+    --green: #74D69E;
+    --green-soft: #16251C;
+    --red: #F09186;
+    --red-soft: #2A1A17;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .45), 0 10px 26px -18px rgba(0, 0, 0, .9);
+  }
+}
+
+* { box-sizing: border-box; }
+
+[hidden] { display: none !important; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans Devanagari",
+    "Kohinoor Devanagari", "Nirmala UI", system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; text-decoration: none; }
+
+button { font: inherit; }
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+}
+
+.skip-link:focus {
+  left: 8px;
+  top: 8px;
+  z-index: 60;
+  background: var(--ink);
+  color: var(--bg);
+  padding: 8px 12px;
+  border-radius: 8px;
+}
+
+/* ---------- हेडर ---------- */
+.site-head {
+  position: -webkit-sticky;
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+
+.head-inner {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 9px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.mark {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+}
+
+.mark svg {
+  width: 20px;
+  height: 20px;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+  min-width: 0;
+}
+
+.brand-text strong {
+  font-size: 14.5px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.brand-text small {
+  font-size: 10.5px;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.head-nav {
+  display: flex;
+  gap: 4px;
+  flex: 0 0 auto;
+}
+
+.head-nav a {
+  font-size: 12.5px;
+  color: var(--muted);
+  padding: 6px 8px;
+  border-radius: 8px;
+  white-space: nowrap;
+}
+
+.head-nav a:hover {
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+/* ---------- मुख्य ---------- */
+main {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 18px 16px 56px;
+  outline: 0;
+}
+
+.back {
+  display: inline-block;
+  font-size: 13.5px;
+  color: var(--muted);
+  padding: 4px 0 14px;
+}
+
+.back:hover { color: var(--accent); }
+
+/* ---------- होम ---------- */
+.hero { padding: 8px 0 4px; }
+
+.eyebrow {
+  margin: 0 0 8px;
+  font-size: 10.5px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.hero h1 {
+  margin: 0 0 10px;
+  font-size: clamp(27px, 7.4vw, 40px);
+  line-height: 1.14;
+  letter-spacing: -0.02em;
+  font-weight: 800;
+}
+
+.lead {
+  margin: 0;
+  color: var(--muted);
+  font-size: 15.5px;
+  line-height: 1.6;
+}
+
+.need {
+  margin: 12px 0 0;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.muted { color: var(--muted); }
+.small { font-size: 12.5px; }
+
+/* ---------- खोज ---------- */
+.searchbox {
+  position: relative;
+  margin: 18px 0 0;
+}
+
+.search-ic {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 19px;
+  height: 19px;
+  color: var(--muted);
+  pointer-events: none;
+}
+
+.searchbox input {
+  width: 100%;
+  padding: 14px 14px 14px 43px;
+  font: inherit;
+  font-size: 16px;
+  color: var(--ink);
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+  outline: 0;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.searchbox input::placeholder { color: var(--muted); }
+
+.searchbox input:focus { border-color: var(--accent); }
+
+#results { margin-top: 22px; }
+
+.result-count {
+  margin: 0 0 4px;
+  font-size: 13.5px;
+  color: var(--muted);
+}
+
+.empty {
+  margin-top: 12px;
+  padding: 22px 18px;
+  text-align: center;
+  background: var(--card);
+  border: 1px dashed var(--line);
+  border-radius: var(--radius);
+  color: var(--muted);
+}
+
+.empty p { margin: 0 0 12px; }
+
+/* ---------- ब्लॉक ---------- */
+.block { margin-top: 28px; }
+
+.block-title {
+  margin: 0 0 10px;
+  font-size: 11.5px;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.block-title.spaced { margin-top: 26px; }
+
+.block-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.block-sub {
+  margin: -2px 0 10px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.more {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+/* ---------- चिप्स ---------- */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.chip {
+  display: inline-block;
+  padding: 8px 12px;
+  font-size: 13px;
+  font-weight: 600;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  box-shadow: var(--shadow);
+}
+
+.chip:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* ---------- कैटेगरी ---------- */
+.cat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(152px, 1fr));
+  gap: 10px;
+}
+
+.cat {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 13px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.cat-ic {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--c, var(--accent));
+  color: #fff;
+  display: grid;
+  place-items: center;
+  margin-bottom: 7px;
+}
+
+.cat-ic svg { width: 19px; height: 19px; }
+
+.cat strong {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.cat small {
+  font-size: 11.5px;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+.badge {
+  align-self: flex-start;
+  margin-top: 7px;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--muted);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 2px 8px;
+}
+
+/* ---------- कागज़ कार्ड ---------- */
+.list {
+  display: grid;
+  gap: 9px;
+  margin-top: 8px;
+}
+
+.svc {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 12px 13px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+}
+
+.svc:hover { border-color: var(--accent); }
+
+.svc-ic {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--c, var(--accent));
+  color: #fff;
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+}
+
+.svc-ic svg { width: 19px; height: 19px; }
+
+.svc-body {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.svc-body strong {
+  font-size: 14.5px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.svc-body small {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.35;
+  margin-top: 1px;
+}
+
+.mini-badge {
+  flex: 0 0 auto;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--green);
+  background: var(--green-soft);
+  border-radius: 999px;
+  padding: 3px 7px;
+}
+
+.chev {
+  flex: 0 0 auto;
+  color: var(--muted);
+  font-size: 19px;
+  line-height: 1;
+  padding-left: 2px;
+}
+
+/* ---------- स्थितियाँ ---------- */
+.sit-list {
+  display: grid;
+  gap: 8px;
+}
+
+.sit {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+}
+
+.sit > span:first-child {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.sit strong {
+  font-size: 14.5px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.sit small {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.sit:hover { border-color: var(--accent); }
+
+/* ---------- कैसे काम करता है ---------- */
+.how-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.how-list li {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 13px;
+  box-shadow: var(--shadow);
+}
+
+.how-list li > span {
+  flex: 0 0 auto;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent);
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.how-list strong {
+  display: block;
+  font-size: 14.5px;
+  line-height: 1.35;
+}
+
+.how-list small {
+  display: block;
+  font-size: 12.5px;
+  color: var(--muted);
+  margin-top: 2px;
+  line-height: 1.45;
+}
+
+/* ---------- नोट ---------- */
+.note {
+  background: var(--accent-soft);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 15px 16px;
+}
+
+.note h2 { color: var(--accent); }
+
+.note p {
+  margin: 0 0 8px;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.note p:last-child { margin-bottom: 0; }
+
+/* ---------- पेज हेड ---------- */
+.page-head { padding: 2px 0 4px; }
+
+.page-ic {
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
+  background: var(--c, var(--accent));
+  color: #fff;
+  display: grid;
+  place-items: center;
+  margin-bottom: 10px;
+}
+
+.page-ic svg { width: 24px; height: 24px; }
+
+.tag {
+  display: inline-block;
+  margin-bottom: 8px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .04em;
+  color: var(--c, var(--accent));
+  background: var(--bg);
+  border: 1px solid var(--line);
+}
+
+.page-head h1 {
+  margin: 0 0 6px;
+  font-size: clamp(23px, 6.2vw, 32px);
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  font-weight: 800;
+}
+
+/* ---------- जानकारी टाइल ---------- */
+.tiles {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 9px;
+  margin-top: 16px;
+}
+
+.tile {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 13px 14px;
+  box-shadow: var(--shadow);
+}
+
+.tile.wide { grid-column: 1 / -1; }
+
+.tile-k {
+  display: block;
+  font-size: 10.5px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.tile p {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.6;
+}
+
+.where {
+  margin: 0;
+  padding-left: 17px;
+  font-size: 14.5px;
+  line-height: 1.55;
+}
+
+.where li + li { margin-top: 5px; }
+
+@media (min-width: 620px) {
+  .tiles { grid-template-columns: 1fr 1fr; }
+
+  .tile.wide { grid-column: 1 / -1; }
+}
+
+/* ---------- कार्ड (चेकलिस्ट, स्टेप) ---------- */
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 15px 16px;
+  box-shadow: var(--shadow);
+}
+
+.prog-text {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.bar {
+  height: 7px;
+  border-radius: 999px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  overflow: hidden;
+  margin: 2px 0 4px;
+}
+
+.bar span {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  border-radius: 999px;
+  transition: width .2s ease;
+}
+
+.checks {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.checks li + li {
+  border-top: 1px dashed var(--line);
+}
+
+.check {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  padding: 11px 0;
+  cursor: pointer;
+}
+
+.check input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  flex: 0 0 auto;
+  margin: 1px 0 0;
+  accent-color: var(--accent);
+}
+
+.check span {
+  font-size: 14.5px;
+  line-height: 1.55;
+}
+
+.check input:checked + span {
+  color: var(--muted);
+  text-decoration: line-through;
+  text-decoration-thickness: 1px;
+}
+
+/* ---------- स्टेप ---------- */
+.steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.steps li + li {
+  border-top: 1px dashed var(--line);
+}
+
+.check.step {
+  padding: 12px 0;
+}
+
+.check.step .num {
+  flex: 0 0 auto;
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent);
+  display: grid;
+  place-items: center;
+  font-size: 12.5px;
+  font-weight: 700;
+  margin-top: 0;
+}
+
+.check.step .step-text {
+  font-size: 14.5px;
+  line-height: 1.55;
+}
+
+.check.step input:checked ~ .step-text,
+.steps li.done .step-text {
+  color: var(--muted);
+  text-decoration: line-through;
+  text-decoration-thickness: 1px;
+}
+
+/* ---------- टाइमलाइन ---------- */
+.timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.timeline li {
+  display: flex;
+  gap: 12px;
+  padding: 13px 0;
+  border-top: 1px dashed var(--line);
+}
+
+.timeline li:first-child {
+  border-top: 0;
+  padding-top: 2px;
+}
+
+.timeline .num {
+  flex: 0 0 auto;
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent);
+  display: grid;
+  place-items: center;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.timeline p {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.55;
+}
+
+.step-link {
+  display: inline-block;
+  margin-top: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+/* ---------- चेतावनी, टिप ---------- */
+.warn {
+  background: var(--red-soft);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+}
+
+.warn h2 { color: var(--red); }
+
+.bullets {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.bullets li + li { margin-top: 6px; }
+
+.tip {
+  margin: 16px 0 0;
+  padding: 13px 15px;
+  background: var(--green-soft);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.tip strong { color: var(--green); }
+
+/* ---------- लिंक बटन ---------- */
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.linkbtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 9px 12px;
+  font-size: 13px;
+  font-weight: 600;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  color: var(--accent);
+  box-shadow: var(--shadow);
+}
+
+.linkbtn:hover { border-color: var(--accent); }
+
+.actions { margin-top: 22px; }
+
+.btn {
+  display: block;
+  width: 100%;
+  padding: 13px 16px;
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--accent-ink);
+  background: var(--accent);
+  border: 0;
+  border-radius: 12px;
+  cursor: pointer;
+  text-align: center;
+}
+
+.btn:hover { opacity: .92; }
+
+/* ---------- पाद ---------- */
+.site-foot {
+  border-top: 1px solid var(--line);
+  padding: 22px 16px 40px;
+  text-align: center;
+}
+
+.site-foot p {
+  max-width: 620px;
+  margin: 0 auto 10px;
+  font-size: 12.5px;
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+.site-foot p:last-child { margin-bottom: 0; }
+
+.site-foot strong { color: var(--ink); }
+
+@media (max-width: 400px) {
+  .brand-text small { display: none; }
+
+  .head-nav a { font-size: 12px; padding: 6px; }
+}
+
+@media print {
+  .site-head,
+  .site-foot,
+  .back,
+  .actions,
+  .no-print,
+  .linkbtn {
+    display: none !important;
+  }
+
+  body { background: #fff; color: #000; }
+
+  main { max-width: none; padding: 0; }
+
+  .card,
+  .tile,
+  .warn,
+  .tip,
+  .svc,
+  .sit {
+    box-shadow: none;
+    border: 1px solid #bbb;
+    page-break-inside: avoid;
+  }
+
+  .steps li,
+  .timeline li,
+  .checks li { page-break-inside: avoid; }
+}
