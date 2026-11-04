@@ -704,7 +704,7 @@ main {
   line-height: 1.55;
 }
 
-.check input:checked + span {
+.checks .check input:checked + span {
   color: var(--muted);
   text-decoration: line-through;
   text-decoration-thickness: 1px;
