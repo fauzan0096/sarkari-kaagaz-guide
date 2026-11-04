@@ -1,7 +1,9 @@
 /* सरकारी कागज़ गाइड — सर्विस वर्कर
-   नेटवर्क पहले, फिर कैश — ऑफ़लाइन में भी पुरानी कॉपी चलेगी, पर अपडेट हमेशा मिलेगा। */
+   हमेशा नेटवर्क से ताज़ा फ़ाइल (HTTP cache भी बायपास), कैश सिर्फ़ ऑफ़लाइन के लिए।
+   नया वर्ज़न मिलते ही तुरंत चालू हो जाता है — पुरानी कॉपी नहीं अटकती। */
 
-var CACHE = "skg-v7";
+var CACHE = "skg-v8";
+
 var ASSETS = [
   "./",
   "index.html",
@@ -34,7 +36,10 @@ self.addEventListener("install", function (event) {
   self.skipWaiting();
   event.waitUntil(
     caches.open(CACHE).then(function (cache) {
-      return cache.addAll(ASSETS);
+      // cache: "reload" — HTTP cache को भी छोड़कर सीधे सर्वर से लाओ
+      return cache.addAll(ASSETS.map(function (url) {
+        return new Request(url, { cache: "reload" });
+      }));
     }).catch(function () {})
   );
 });
@@ -42,13 +47,19 @@ self.addEventListener("install", function (event) {
 self.addEventListener("activate", function (event) {
   event.waitUntil(
     caches.keys().then(function (keys) {
-      return Promise.all(keys.map(function (k) {
-        return k === CACHE ? null : caches.delete(k);
+      return Promise.all(keys.map(function (key) {
+        return key === CACHE ? null : caches.delete(key);
       }));
     }).then(function () {
       return self.clients.claim();
     })
   );
+});
+
+self.addEventListener("message", function (event) {
+  if (event.data && event.data.type === "SKIP_WAITING") {
+    self.skipWaiting();
+  }
 });
 
 self.addEventListener("fetch", function (event) {
@@ -59,7 +70,7 @@ self.addEventListener("fetch", function (event) {
   if (url.origin !== self.location.origin) return;
 
   event.respondWith(
-    fetch(req).then(function (res) {
+    fetch(req, { cache: "no-store" }).then(function (res) {
       var copy = res.clone();
       caches.open(CACHE).then(function (cache) {
         cache.put(req, copy).catch(function () {});
@@ -68,10 +79,8 @@ self.addEventListener("fetch", function (event) {
     }).catch(function () {
       return caches.match(req).then(function (hit) {
         if (hit) return hit;
-        if (req.mode === "navigate") {
-          return caches.match("index.html");
-        }
-        return new Response("ऑफ़लाइन", { status: 503, statusText: "Offline" });
+        if (req.mode === "navigate") return caches.match("index.html");
+        return new Response("Offline", { status: 503, statusText: "Offline" });
       });
     })
   );
