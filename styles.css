@@ -1482,3 +1482,14 @@ body.sheet-open { overflow: hidden; }
 .rem-x:hover { color: var(--red); border-color: var(--red); }
 
 .check-add { margin-top: 10px; width: 100%; }
+
+
+.actions > a.btn { margin-top: 8px; }
+
+@media print {
+  .rem-list,
+  .helplines,
+  .state-grid {
+    display: none !important;
+  }
+}
