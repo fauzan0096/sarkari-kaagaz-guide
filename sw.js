@@ -1,8 +1,25 @@
 /* सरकारी कागज़ गाइड — सर्विस वर्कर
    नेटवर्क पहले, फिर कैश — ऑफ़लाइन में भी पुरानी कॉपी चलेगी, पर अपडेट हमेशा मिलेगा। */
 
-var CACHE = "skg-v1";
-var ASSETS = ["./", "index.html", "styles.css", "app.js", "data-services.js", "data-situations.js", "icon.svg", "manifest.webmanifest"];
+var CACHE = "skg-v2";
+var ASSETS = [
+  "./",
+  "index.html",
+  "styles.css",
+  "app.js",
+  "data-hi-services.js",
+  "data-situations.js",
+  "data-roman-1.js",
+  "data-roman-2.js",
+  "data-roman-3.js",
+  "data-roman-sits.js",
+  "data-ar-1.js",
+  "data-ar-2.js",
+  "data-ar-3.js",
+  "data-ar-sits.js",
+  "icon.svg",
+  "manifest.webmanifest"
+];
 
 self.addEventListener("install", function (event) {
   self.skipWaiting();

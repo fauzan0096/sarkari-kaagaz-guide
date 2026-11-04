@@ -46,7 +46,8 @@ body {
   background: var(--bg);
   color: var(--ink);
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans Devanagari",
-    "Kohinoor Devanagari", "Nirmala UI", system-ui, sans-serif;
+    "Kohinoor Devanagari", "Nirmala UI", "Geeza Pro", "Noto Naskh Arabic",
+    "Segoe UI", system-ui, sans-serif;
   font-size: 16px;
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
@@ -85,7 +86,7 @@ button { font: inherit; }
 .head-inner {
   max-width: 820px;
   margin: 0 auto;
-  padding: 9px 16px;
+  padding: 8px 16px 6px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -140,22 +141,56 @@ button { font: inherit; }
 }
 
 .head-nav {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 0 16px 8px;
   display: flex;
-  gap: 4px;
-  flex: 0 0 auto;
+  gap: 6px;
 }
 
 .head-nav a {
   font-size: 12.5px;
+  font-weight: 600;
   color: var(--muted);
-  padding: 6px 8px;
-  border-radius: 8px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--card);
   white-space: nowrap;
 }
 
 .head-nav a:hover {
   color: var(--accent);
-  background: var(--accent-soft);
+  border-color: var(--accent);
+}
+
+/* भाषा बदलने के बटन */
+.lang-switch {
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  flex: 0 0 auto;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+}
+
+.lang-switch button {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1.25;
+  padding: 5px 8px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.lang-switch button.on {
+  background: var(--accent);
+  color: var(--accent-ink);
 }
 
 /* ---------- मुख्य ---------- */
@@ -219,7 +254,7 @@ main {
 
 .search-ic {
   position: absolute;
-  left: 14px;
+  inset-inline-start: 14px;
   top: 50%;
   transform: translateY(-50%);
   width: 19px;
@@ -230,7 +265,8 @@ main {
 
 .searchbox input {
   width: 100%;
-  padding: 14px 14px 14px 43px;
+  padding: 14px;
+  padding-inline-start: 43px;
   font: inherit;
   font-size: 16px;
   color: var(--ink);
@@ -627,7 +663,7 @@ main {
 
 .where {
   margin: 0;
-  padding-left: 17px;
+  padding-inline-start: 17px;
   font-size: 14.5px;
   line-height: 1.55;
 }
@@ -809,7 +845,7 @@ main {
 
 .bullets {
   margin: 0;
-  padding-left: 18px;
+  padding-inline-start: 18px;
   font-size: 14px;
   line-height: 1.6;
 }
@@ -891,7 +927,27 @@ main {
 @media (max-width: 400px) {
   .brand-text small { display: none; }
 
-  .head-nav a { font-size: 12px; padding: 6px; }
+  .brand-text strong { font-size: 13px; }
+
+  .head-nav a { font-size: 12px; padding: 4px 8px; }
+
+  .lang-switch button { font-size: 11px; padding: 5px 7px; }
+}
+
+/* ---------- दाएँ से बाएँ (अरबी) ---------- */
+[dir="rtl"] .chev,
+[dir="rtl"] .linkbtn span[aria-hidden] {
+  transform: scaleX(-1);
+}
+
+[dir="rtl"] .lang-switch {
+  flex-direction: row-reverse;
+}
+
+[dir="rtl"] .site-foot,
+[dir="rtl"] .page-head,
+[dir="rtl"] .hero {
+  text-align: right;
 }
 
 @media print {

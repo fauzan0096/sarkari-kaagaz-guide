@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="hi">
+<html lang="hi" dir="ltr">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>सरकारी कागज़ गाइड — कौन सा कागज़, कहाँ जाना है, कितनी फीस</title>
-  <meta name="description" content="भारत में किसी भी सरकारी कागज़ के लिए कहाँ जाना है, कौन से कागज़ लगेंगे, कितनी फीस लगेगी और स्टेप बाय स्टेप क्या करना है — आसान हिंदी में, बिना लॉगिन, मुफ़्त।">
+  <meta name="description" content="भारत में किसी भी सरकारी कागज़ के लिए कहाँ जाना है, कौन से कागज़ लगेंगे, कितनी फीस लगेगी और स्टेप बाय स्टेप क्या करना है — हिंदी, Roman Hinglish और العربية में, बिना लॉगिन, मुफ़्त।">
   <meta name="theme-color" content="#B4530A">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -24,30 +24,45 @@
           </svg>
         </span>
         <span class="brand-text">
-          <strong>सरकारी कागज़ गाइड</strong>
-          <small>कहाँ जाना • क्या लगेगा • कितनी फीस</small>
+          <strong data-t="brand">सरकारी कागज़ गाइड</strong>
+          <small data-t="tagline">कहाँ जाना • क्या लगेगा • कितनी फीस</small>
         </span>
       </a>
-      <nav class="head-nav" aria-label="मुख्य मेन्यू">
-        <a href="#/kagaz">सभी कागज़</a>
-        <a href="#/halat">क्या हुआ?</a>
-      </nav>
+
+      <div class="lang-switch" role="group" aria-label="भाषा / Language / اللغة">
+        <button type="button" data-lang="hi" aria-pressed="false">हिंदी</button>
+        <button type="button" data-lang="rn" aria-pressed="false">Roman</button>
+        <button type="button" data-lang="ar" aria-pressed="false">العربية</button>
+      </div>
     </div>
+
+    <nav class="head-nav" aria-label="मुख्य मेन्यू">
+      <a href="#/kagaz" data-t="navAll">सभी कागज़</a>
+      <a href="#/halat" data-t="navWhat">क्या हुआ?</a>
+    </nav>
   </header>
 
   <main id="app" tabindex="-1"></main>
 
   <footer class="site-foot">
-    <p><strong>यह ऐप निःशुल्क है और कोई लॉगिन नहीं चाहिए।</strong> फीस और नियम सरकारें बदलती रहती हैं — काम शुरू करने से पहले हर सेवा में दिए आधिकारिक लिंक से एक बार जाँच लें।</p>
-    <p class="small">कोई ऐजेंट को पैसा देने की ज़रूरत नहीं — जो जानकारी यहाँ है, वही दफ़्तर/पोर्टल पर मुफ़्त मिलती है।</p>
+    <p data-t="foot1">यह ऐप निःशुल्क है और कोई लॉगिन नहीं चाहिए। फीस और नियम सरकारें बदलती रहती हैं — काम शुरू करने से पहले हर सेवा में दिए आधिकारिक लिंक से एक बार जाँच लें।</p>
+    <p class="small" data-t="foot2">कोई ऐजेंट को पैसा देने की ज़रूरत नहीं — जो जानकारी यहाँ है, वही दफ़्तर/पोर्टल पर मुफ़्त मिलती है।</p>
   </footer>
 
   <noscript>
     <p style="padding:16px">इस ऐप को चलाने के लिए ब्राउज़र में JavaScript चालू करें।</p>
   </noscript>
 
-  <script src="data-services.js"></script>
+  <script src="data-hi-services.js"></script>
   <script src="data-situations.js"></script>
+  <script src="data-roman-1.js"></script>
+  <script src="data-roman-2.js"></script>
+  <script src="data-roman-3.js"></script>
+  <script src="data-roman-sits.js"></script>
+  <script src="data-ar-1.js"></script>
+  <script src="data-ar-2.js"></script>
+  <script src="data-ar-3.js"></script>
+  <script src="data-ar-sits.js"></script>
   <script src="app.js"></script>
   <script>
     if ("serviceWorker" in navigator) {
