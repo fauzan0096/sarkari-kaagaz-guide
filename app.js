@@ -90,6 +90,24 @@
       installLater: "अभी नहीं",
       installCard: "फोन में ऐप की तरह इंस्टॉल करें",
       installCardSub: "मुफ़्त, 1 सेकंड का काम — ऑफ़लाइन भी चलेगा।",
+      navHelp: "मदद",
+      helpTitle: "मदद और संपर्क",
+      helpLead: "सरकारी हेल्पलाइन नंबर और हर राज्य के अधिकारिक पोर्टल — सीधे इन्हीं पर जाएँ, बीच वाले की जरूरत नहीं।",
+      helplineTitle: "सरकारी हेल्पलाइन",
+      stateTitle: "राज्यों के अधिकारिक पोर्टल",
+      nationalTitle: "राष्ट्रीय पोर्टल",
+      helpNote: "नंबर और लिंक सरकारी स्रोतों से हैं; कुछ बदल सकते हैं — संबंधित वेबसाइट पर एक बार देख लें।",
+      callBtn: "कॉल करें",
+      openBtn: "खोलें",
+      mapsBtn: "नज़दीकी दफ़्तर खोजें",
+      remTitle: "रिमाइंडर",
+      remEmpty: "अभी कोई रिमाइंडर नहीं।",
+      remAdd: "रिमाइंडर में जोड़ें",
+      remAdded: "रिमाइंडर जोड़ दिया",
+      remRemoved: "रिमाइंडर हटा दिया",
+      remLeft: "{d} दिन बाकी",
+      remExpired: "मान्यता खत्म",
+      remRemove: "हटाएँ",
       tip: "सलाह",
       empty: "डेटा लोड नहीं हुआ।",
       status: "स्थिति"
@@ -176,6 +194,24 @@
       installLater: "Abhi nahi",
       installCard: "Phone mein app ki tarah install karein",
       installCardSub: "Muft, 1 second ka kaam — offline bhi chalega.",
+      navHelp: "Madad",
+      helpTitle: "Madad aur sampark",
+      helpLead: "Sarkari helpline number aur har rajya ke official portal — seedhe inhi par jaayein, beech wale ki zaroorat nahi.",
+      helplineTitle: "Sarkari helpline",
+      stateTitle: "Rajya ke official portal",
+      nationalTitle: "National portal",
+      helpNote: "Number aur link sarkari srot se hain; kuch badal sakte hain — website par ek baar dekh lein.",
+      callBtn: "Call karein",
+      openBtn: "Kholein",
+      mapsBtn: "Nazdeeki daftar khojein",
+      remTitle: "Reminder",
+      remEmpty: "Abhi koi reminder nahi.",
+      remAdd: "Reminder mein jodein",
+      remAdded: "Reminder jod diya",
+      remRemoved: "Reminder hata diya",
+      remLeft: "{d} din baaki",
+      remExpired: "Maanyata khatam",
+      remRemove: "Hatayein",
       tip: "Salah",
       empty: "Data load nahi hua.",
       status: "Status"
@@ -262,6 +298,24 @@
       installLater: "आता नको",
       installCard: "फोनमध्ये अ‍ॅपसारखे इंस्टॉल करा",
       installCardSub: "मोफत, 1 सेकंदाचे काम — ऑफलाइनही चालेल.",
+      navHelp: "मदत",
+      helpTitle: "मदत आणि संपर्क",
+      helpLead: "सरकारी हेल्पलाइन क्रमांक आणि प्रत्येक राज्याचे अधिकृत पोर्टल — थेट यांच्याकडेच जा, मधल्या माणसाची गरज नाही.",
+      helplineTitle: "सरकारी हेल्पलाइन",
+      stateTitle: "राज्यांची अधिकृत पोर्टल",
+      nationalTitle: "राष्ट्रीय पोर्टल",
+      helpNote: "क्रमांक आणि लिंक सरकारी स्रोतांकडून आहेत; काही बदलू शकतात — वेबसाइटवर एकदा पाहा.",
+      callBtn: "कॉल करा",
+      openBtn: "उघडा",
+      mapsBtn: "जवळचे कार्यालय शोधा",
+      remTitle: "रिमाइंडर",
+      remEmpty: "अजून कोणताही रिमाइंडर नाही.",
+      remAdd: "रिमाइंडरमध्ये जोडा",
+      remAdded: "रिमाइंडर जोडला",
+      remRemoved: "रिमाइंडर काढला",
+      remLeft: "{d} दिवस बाकी",
+      remExpired: "वैधता संपली",
+      remRemove: "काढा",
       tip: "सल्ला",
       empty: "डेटा लोड झाला नाही.",
       status: "स्थिती"
@@ -433,6 +487,69 @@
   function ruleText(r) { return r.rule[lang] || r.rule.hi; }
   function ruleLabel(r) { return r.label[lang] || r.label.hi; }
 
+  function ruleById(id) {
+    var found = null;
+    CHECK_RULES.forEach(function (r) { if (r.id === id) found = r; });
+    return found;
+  }
+
+  function expiryOf(rule, dateStr) {
+    if (!rule || !rule.months) return null;
+    var made = new Date(dateStr + "T00:00:00");
+    if (isNaN(made.getTime())) return null;
+    var end = new Date(made.getTime());
+    end.setMonth(end.getMonth() + rule.months);
+    return end;
+  }
+
+  /* ---------- रिमाइंडर ---------- */
+
+  function reminders() {
+    return store.get("reminders", "list").filter(function (r) {
+      return r && typeof r.id === "string" && typeof r.d === "string";
+    });
+  }
+
+  function addReminder(id, d) {
+    var list = reminders();
+    var exists = list.some(function (r) { return r.id === id && r.d === d; });
+    if (!exists) {
+      list.push({ id: id, d: d });
+      store.set("reminders", "list", list);
+    }
+    return !exists;
+  }
+
+  function removeReminder(index) {
+    var list = reminders();
+    if (index < 0 || index >= list.length) return;
+    list.splice(index, 1);
+    store.set("reminders", "list", list);
+  }
+
+  function reminderRows() {
+    return reminders().map(function (r, i) {
+      var rule = ruleById(r.id);
+      if (!rule) return "";
+      var end = expiryOf(rule, r.d);
+      var days = end ? Math.ceil((end.getTime() - new Date().getTime()) / 86400000) : null;
+      var status = days === null ? t("checkValid") : (days >= 0 ? tf("remLeft", { d: days }) : t("remExpired"));
+      return '<li class="rem">' +
+        '<div class="rem-body"><strong>' + esc(ruleLabel(rule)) + "</strong>" +
+        "<small>" + esc(status) + "</small></div>" +
+        '<button class="rem-x" type="button" data-rem-remove="' + i + '" aria-label="' + esc(t("remRemove")) + '">✕</button>' +
+        "</li>";
+    }).join("");
+  }
+
+  /* ---------- नज़दीकी दफ़्तर (Google Maps लिंक) ---------- */
+
+  function mapUrl(id) {
+    var q = (window.MAP_QUERIES || {})[id];
+    if (!q) return "";
+    return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q + " near me");
+  }
+
   function catColor(id) {
     return (catById[id] && catById[id].color) || "#B4530A";
   }
@@ -517,6 +634,14 @@
         '<div class="block-head"><h2 class="block-title">' + esc(t("savedTitle")) + "</h2>" +
         '<a class="more" href="#/kagaz">' + esc(t("allTitle")) + "</a></div>" +
         '<div class="list">' + savedServices.map(serviceCard).join("") + "</div>" +
+        "</section>";
+    }
+
+    var remHtml = reminderRows();
+    if (remHtml) {
+      html += '<section class="block">' +
+        '<h2 class="block-title">' + esc(t("remTitle")) + "</h2>" +
+        '<ul class="rem-list">' + remHtml + "</ul>" +
         "</section>";
     }
 
@@ -658,6 +783,7 @@
       esc(isSaved(s.id) ? t("savedBtn") : t("saveBtn")) + "</button>" +
       '<button class="btn ghost" type="button" data-share="' + esc(s.id) + '">' + esc(t("shareBtn")) + "</button>" +
       "</div>" +
+      (mapUrl(s.id) ? '<a class="btn ghost" href="' + esc(mapUrl(s.id)) + '" target="_blank" rel="noopener noreferrer">' + esc(t("mapsBtn")) + "</a>" : "") +
       "</div>" +
 
       (rel.length ? '<section class="block"><h2 class="block-title">' + esc(t("relTitle")) + '</h2><div class="list">' + rel.map(serviceCard).join("") + "</div></section>" : "");
@@ -766,8 +892,41 @@
 
       out.innerHTML = '<div class="check-result ' + (res.ok ? "ok" : "bad") + '">' +
         "<strong>" + esc(res.msg) + "</strong>" +
-        "<small>" + esc(tf("checkRule", { r: ruleText(rule) })) + "</small></div>";
+        "<small>" + esc(tf("checkRule", { r: ruleText(rule) })) + "</small>" +
+        (rule.months ? '<button class="btn ghost check-add" type="button" data-rem-add="' + esc(rule.id) + '" data-rem-date="' + esc(val) + '">' + esc(t("remAdd")) + "</button>" : "") +
+        "</div>";
     });
+  }
+
+  function helpView() {
+    var lines = (window.HELPLINES || []).map(function (h) {
+      var num = h.num;
+      return '<a class="helpline" href="tel:' + esc(num.replace(/[^0-9+]/g, "")) + '">' +
+        '<span class="helpline-body"><strong>' + esc(h.name[lang] || h.name.hi) + "</strong>" +
+        "<small>" + esc(num) + "</small></span>" +
+        '<span class="helpline-call">' + esc(t("callBtn")) + "</span></a>";
+    }).join("");
+
+    var states = (window.STATE_PORTALS || []).map(function (s) {
+      return '<a class="state" href="' + esc(s.url) + '" target="_blank" rel="noopener noreferrer">' + esc(s.name) + "</a>";
+    }).join("");
+
+    var nationals = (window.NATIONAL_PORTALS || []).map(function (s) {
+      return '<a class="state" href="' + esc(s.url) + '" target="_blank" rel="noopener noreferrer">' + esc(s.name) + "</a>";
+    }).join("");
+
+    return '<a class="back" href="#/">' + esc(t("backHome")) + "</a>" +
+      '<section class="page-head">' +
+      "<h1>" + esc(t("helpTitle")) + "</h1>" +
+      '<p class="lead">' + esc(t("helpLead")) + "</p>" +
+      "</section>" +
+      '<section class="block"><h2 class="block-title">' + esc(t("helplineTitle")) + "</h2>" +
+      '<div class="helplines">' + lines + "</div></section>" +
+      '<section class="block"><h2 class="block-title">' + esc(t("stateTitle")) + "</h2>" +
+      '<div class="state-grid">' + states + "</div></section>" +
+      '<section class="block"><h2 class="block-title">' + esc(t("nationalTitle")) + "</h2>" +
+      '<div class="state-grid">' + nationals + "</div></section>" +
+      '<p class="small muted check-note">' + esc(t("helpNote")) + "</p>";
   }
 
   function bindActions(s) {
@@ -956,6 +1115,8 @@
       html = situationsView();
     } else if (parts[0] === "jaanch") {
       html = checkerView();
+    } else if (parts[0] === "madad") {
+      html = helpView();
     } else if (parts[0] === "kagaz") {
       html = allView();
     } else {
@@ -1023,6 +1184,21 @@
       }
       if (el.hasAttribute && el.hasAttribute("data-install-open")) {
         openInstall();
+        return;
+      }
+      if (el.hasAttribute && el.hasAttribute("data-rem-add")) {
+        var rid = el.getAttribute("data-rem-add");
+        var rdate = el.getAttribute("data-rem-date");
+        if (rid && rdate) {
+          addReminder(rid, rdate);
+          toast(t("remAdded"));
+        }
+        return;
+      }
+      if (el.hasAttribute && el.hasAttribute("data-rem-remove")) {
+        removeReminder(Number(el.getAttribute("data-rem-remove")));
+        toast(t("remRemoved"));
+        render();
         return;
       }
       el = el.parentNode;
