@@ -119,6 +119,7 @@
       remLeft: "{d} दिन बाकी",
       remExpired: "मान्यता खत्म",
       remRemove: "हटाएँ",
+      updateBtn: "नया वर्ज़न लाएँ",
       tip: "सलाह",
       empty: "डेटा लोड नहीं हुआ।",
       status: "स्थिति"
@@ -234,6 +235,7 @@
       remLeft: "{d} din baaki",
       remExpired: "Maanyata khatam",
       remRemove: "Hatayein",
+      updateBtn: "Naya version laayein",
       tip: "Salah",
       empty: "Data load nahi hua.",
       status: "Status"
@@ -351,7 +353,8 @@
       remRemoved: "Reminder removed",
       remLeft: "{d} days left",
       remExpired: "Expired",
-      remRemove: "Remove"
+      remRemove: "Remove",
+      updateBtn: "Refresh to the latest version"
     },
     mr: {
       pageTitle: "सरकारी कागद गाइड — कोणता कागद, कुठे जायचे, किती फी",
@@ -464,6 +467,7 @@
       remLeft: "{d} दिवस बाकी",
       remExpired: "वैधता संपली",
       remRemove: "काढा",
+      updateBtn: "नवीन आवृत्ती आणा",
       tip: "सल्ला",
       empty: "डेटा लोड झाला नाही.",
       status: "स्थिती"
@@ -1219,7 +1223,9 @@
       '<div class="state-grid">' + states + "</div></section>" +
       '<section class="block"><h2 class="block-title">' + esc(t("nationalTitle")) + "</h2>" +
       '<div class="state-grid">' + nationals + "</div></section>" +
-      '<p class="small muted check-note">' + esc(t("helpNote")) + "</p>";
+      '<p class="small muted check-note">' + esc(t("helpNote")) + "</p>" +
+      '<div class="actions no-print"><button class="btn ghost" type="button" data-force-update>' + esc(t("updateBtn")) + "</button></div>" +
+      '<p class="build-tag">Sarkari Kaagaz Guide · v9</p>';
   }
 
   function bindActions(s) {
@@ -1497,6 +1503,10 @@
         render();
         return;
       }
+      if (el.hasAttribute && el.hasAttribute("data-force-update")) {
+        forceUpdate();
+        return;
+      }
       el = el.parentNode;
     }
   });
@@ -1509,6 +1519,30 @@
   function isStandalone() {
     return (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) ||
       window.navigator.standalone === true;
+  }
+
+  /* जब पुराना वर्ज़न अटक जाए — कैश + service worker साफ़ करके फिर खोलो */
+  function forceUpdate() {
+    var done = function () { window.location.reload(); };
+    var jobs = [];
+
+    if (window.caches && caches.keys) {
+      jobs.push(caches.keys().then(function (keys) {
+        return Promise.all(keys.map(function (k) { return caches.delete(k); }));
+      }).catch(function () {}));
+    }
+
+    if (navigator.serviceWorker && navigator.serviceWorker.getRegistrations) {
+      jobs.push(navigator.serviceWorker.getRegistrations().then(function (regs) {
+        return Promise.all(regs.map(function (r) { return r.unregister(); }));
+      }).catch(function () {}));
+    }
+
+    if (jobs.length) {
+      Promise.all(jobs).then(done).catch(done);
+    } else {
+      done();
+    }
   }
 
   function openInstall() {
